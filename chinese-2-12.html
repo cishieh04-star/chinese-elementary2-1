@@ -2036,6 +2036,16 @@ const wind=`<g class="ms-tw">${[60,100].map(y=>`<path d="M20,${y} q60,-14 120,0 
 const birds=`<g class="ms-fly">${[[260,60],[300,80],[330,50]].map(([x,y])=>`<path d="M${x-12},${y} q12,-10 24,0 q-12,-4 -24,0Z" fill="#fff" stroke="#607d8b"/>`).join('')}</g>`;
 const puffy=(x,c,g)=>P(x,226,1,`<ellipse cx="0" cy="-34" rx="26" ry="30" fill="${c}"/>`+K(c,{g,pose:'down'}));
 const pot=`<rect width="400" height="250" fill="url(#msWall)"/><rect y="196" width="400" height="54" fill="url(#msFloor)"/><ellipse cx="200" cy="170" rx="140" ry="24" fill="#a1887f"/>${P(200,165,1.2,G.pot('#ffab91'))}${P(200,110,1.2,G.steam())}`;
+const PIC={'灰':G.emo(["#cfd8dc", "#90a4ae"],[["☁️", 200, 90, 110, "ms-bob"], ["🐘", 300, 160, 50, "ms-hop", "灰色大象"]],"灰色的天空"),
+ '涼':G.emo(["#e3f2fd", "#bbdefb"],[["🍧", 160, 110, 90, "ms-bob", "刨冰"], ["🌬️", 290, 100, 60, "ms-tw"]],"涼涼的"),
+ '鼓':G.emo(["#e8f5e9", "#c8e6c9"],[["🥁", 150, 120, 90, "ms-shake", "鼓"], ["👏", 280, 110, 70, "ms-pulse", "鼓掌"]],"打鼓、鼓掌"),
+ '居':G.emo(["#fce4ec", "#f8bbd0"],[["🏠", 130, 110, 80, "ms-bob", "我家"], ["🏠", 270, 110, 80, "ms-bob", "鄰居家", 0.4], ["👋", 200, 60, 40, "ms-shake"]],"鄰居"),
+ '冒':G.emo(["#e3f2fd", "#bbdefb"],[["😮", 200, 110, 110, "ms-pulse"], ["💨", 300, 90, 50, "ms-tw"]],"說話會冒煙"),
+ '冰':G.emo(["#e0f7fa", "#b2ebf2"],[["🧊", 160, 120, 90, "ms-bob", "冰塊"], ["🧊", 260, 130, 60, "ms-bob", 0, 0.4]],"冰冰的"),
+ '圍':G.emo(["#e0f7fa", "#b2ebf2"],[["🧣", 150, 110, 90, "ms-sway", "圍巾"], ["🍲", 280, 130, 60, "ms-pulse", "圍著吃火鍋"]],"圍巾、圍著"),
+ '幸':G.emo(["#fff3e0", "#ffe0b2"],[["👨‍👩‍👧‍👦", 200, 110, 110, "ms-bob"], ["💗", 320, 50, 40, "ms-pulse"]],"幸福"),
+ '團':G.emo(["#e3f2fd", "#bbdefb"],[["👨‍👩‍👧‍👦", 150, 110, 90, "ms-bob"], ["🍲", 290, 120, 70, "ms-pulse"]],"團聚"),
+ '鍋':G.emo(["#e8f5e9", "#c8e6c9"],[["🍲", 200, 110, 110, "ms-pulse", "火鍋"], ["♨️", 200, 30, 40, "ms-tw"]],"火鍋")};
 return {id:'2-12',
 chapters:[
 {name:'第一章　課文〈我愛冬天〉',short:'課文',intro:'冬天到了！天空灰灰的，北風呼呼的吹。冬天有什麼好玩的呢？這首詩有三段，每一段都有一個驚喜！',pages:[
@@ -2055,16 +2065,16 @@ chapters:[
  B.quiz({q:'說話時為什麼會「冒煙」？',say:'說話時為{ㄨㄟˋ}什麼會冒煙？',opts:['天氣很冷，呼出的氣變白','嘴巴著火了','在吃火鍋'],a:0,ex:'天氣冷，呼出的熱氣變成白白的。'}),
 ]},
 {name:'第二章　生字教室',short:'生字',intro:'一起認識這一課的生字！',pages:[
- B.char({c:'灰',z:'ㄏㄨㄟ',bu:'火',n:6,how:'灰灰的灰。',w:['灰色','灰暗'],s:'天空灰灰的。',pic:gray}),
- B.char({c:'涼',z:'ㄌㄧㄤˊ',bu:'水',n:11,how:'涼涼的涼。',w:['涼快','冰涼'],s:'北風涼涼的。',pic:gray+wind}),
- B.char({c:'鼓',z:'ㄍㄨˇ',bu:'鼓',n:13,how:'圓鼓鼓的鼓。',w:['圓鼓鼓','鼓掌'],s:'小朋友穿得圓鼓鼓的。',pic:gray+puffy(200,'#ef5350',1)}),
- B.char({c:'居',z:'ㄐㄩ',bu:'尸',n:8,how:'居然的居。',w:['居然','鄰居'],s:'說話時居然會冒煙！',pic:gray}),
- B.char({c:'冒',z:'ㄇㄠˋ',bu:'冂',n:9,how:'冒煙的冒。',w:['冒煙','感冒'],s:'說話時會冒煙。',pic:gray}),
- B.char({c:'冰',z:'ㄅㄧㄥ',bu:'水',n:6,how:'冰冰的冰。',w:['冰冷','冰箱'],s:'北風冰冰的。',tip:'冰的左邊是兩點水，和冷有關。',pic:gray+wind}),
- B.char({c:'圍',z:'ㄨㄟˊ',bu:'囗',n:12,how:'圍著的圍。',w:['圍著','圍巾'],s:'家人圍著飯桌。',pic:pot}),
- B.char({c:'幸',z:'ㄒㄧㄥˋ',bu:'干',n:8,how:'幸福的幸。',w:['幸福'],s:'他們幸福的團聚。',pic:pot}),
- B.char({c:'團',z:'ㄊㄨㄢˊ',bu:'囗',n:14,how:'團聚的團。',w:['團聚','團圓'],s:'全家人團聚。',pic:pot}),
- B.char({c:'鍋',z:'ㄍㄨㄛ',bu:'金',n:17,how:'火鍋的鍋。',w:['火鍋','鍋子'],s:'好香好香的火鍋！',pic:pot}),
+ B.char({c:'灰',z:'ㄏㄨㄟ',bu:'火',n:6,how:'灰灰的灰。',w:['灰色','灰暗'],s:'天空灰灰的。',pic:PIC['灰']}),
+ B.char({c:'涼',z:'ㄌㄧㄤˊ',bu:'水',n:11,how:'涼涼的涼。',w:['涼快','冰涼'],s:'北風涼涼的。',pic:PIC['涼']}),
+ B.char({c:'鼓',z:'ㄍㄨˇ',bu:'鼓',n:13,how:'圓鼓鼓的鼓。',w:['圓鼓鼓','鼓掌'],s:'小朋友穿得圓鼓鼓的。',pic:PIC['鼓']}),
+ B.char({c:'居',z:'ㄐㄩ',bu:'尸',n:8,how:'居然的居。',w:['居然','鄰居'],s:'說話時居然會冒煙！',pic:PIC['居']}),
+ B.char({c:'冒',z:'ㄇㄠˋ',bu:'冂',n:9,how:'冒煙的冒。',w:['冒煙','感冒'],s:'說話時會冒煙。',pic:PIC['冒']}),
+ B.char({c:'冰',z:'ㄅㄧㄥ',bu:'水',n:6,how:'冰冰的冰。',w:['冰冷','冰箱'],s:'北風冰冰的。',tip:'冰的左邊是兩點水，和冷有關。',pic:PIC['冰']}),
+ B.char({c:'圍',z:'ㄨㄟˊ',bu:'囗',n:12,how:'圍著的圍。',w:['圍著','圍巾'],s:'家人圍著飯桌。',pic:PIC['圍']}),
+ B.char({c:'幸',z:'ㄒㄧㄥˋ',bu:'干',n:8,how:'幸福的幸。',w:['幸福'],s:'他們幸福的團聚。',pic:PIC['幸']}),
+ B.char({c:'團',z:'ㄊㄨㄢˊ',bu:'囗',n:14,how:'團聚的團。',w:['團聚','團圓'],s:'全家人團聚。',pic:PIC['團']}),
+ B.char({c:'鍋',z:'ㄍㄨㄛ',bu:'金',n:17,how:'火鍋的鍋。',w:['火鍋','鍋子'],s:'好香好香的火鍋！',pic:PIC['鍋']}),
  B.quiz({q:'小挑戰：冰、冷、凍，都有什麼部首？',big:'冰　冷　凍',opts:['冫（兩點水）','火','水'],a:0,ex:'兩點水的字，常常和寒冷有關。'}),
 ]},
 {name:'第三章　修辭教室：類疊和感嘆',short:'修辭',intro:'這首詩讀起來好有節奏！秘密是：一樣的字重複出現，還有好多「啊！」',pages:[
@@ -2222,8 +2232,13 @@ function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));sho
 const G={};
 G.P=(x,y,s,content,o)=>{o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?G.label(x+(o.lx||0),y+(o.ly==null?16:o.ly),o.lab):''}</g>`};
 G.st=(k,inner,tag)=>`<g class="st" data-k="${k}">${inner}</g>`;
+const EMO_SV={'🪵':'<g transform="scale(.012)"><rect x="-40" y="-16" width="80" height="32" rx="14" fill="#8d6e63" stroke="#4e342e" stroke-width="4"/><ellipse cx="38" cy="0" rx="10" ry="16" fill="#d7ccc8" stroke="#4e342e" stroke-width="3"/><circle cx="38" cy="0" r="5" fill="none" stroke="#8d6e63" stroke-width="2"/></g>',
+ '🪨':'<g transform="scale(.012)"><path d="M-40,20 L-34,-8 L-12,-26 L18,-22 L38,-2 L42,20Z" fill="#9e9e9e" stroke="#616161" stroke-width="4"/><path d="M-12,-10 l14,6" stroke="#757575" stroke-width="3"/></g>',
+ '🛖':'<g transform="scale(.012)"><rect x="-32" y="-4" width="64" height="30" fill="#bcaaa4" stroke="#5d4037" stroke-width="3"/><path d="M-44,0 L0,-34 L44,0Z" fill="#a1887f" stroke="#5d4037" stroke-width="3"/><rect x="-9" y="6" width="18" height="20" fill="#5d4037"/></g>',
+ '🪶':'<g transform="scale(.012) rotate(-30)"><path d="M0,-40 Q22,-10 4,30 L-4,30 Q-22,-10 0,-40Z" fill="#90caf9" stroke="#1565c0" stroke-width="3"/><path d="M0,-34 L0,40" stroke="#1565c0" stroke-width="3"/></g>',
+ '🪭':'<g transform="scale(.012)"><path d="M0,28 L-40,-14 A56,56 0 0 1 40,-14Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/><path d="M0,28 L-26.0,-17.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L-13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L0.0,-24.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L26.0,-17.0" stroke="#ad1457" stroke-width="2"/><circle cx="0" cy="28" r="4" fill="#6d4c41"/></g>'};
 G.emo=(bg,items,word,sub)=>{const B2=Array.isArray(bg)?`<defs><linearGradient id="eg${bg[0].slice(1)}${bg[1].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#eg${bg[0].slice(1)}${bg[1].slice(1)})"/>`:bg;
- return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}"><text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text></g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
+ return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}">${EMO_SV[e]?EMO_SV[e].replace('scale(.012)','scale('+((sz||60)/80).toFixed(3)+')'):`<text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text>`}</g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
 G.label=(x,y,t,o)=>{o=o||{};const w=[...t].length*15+16;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${o.bg||'#fff'}" stroke="${o.c||'#6b4423'}" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${o.tc||'#3b2010'}">${esc(t)}</text></g>`};
 G.bubble=(x,y,w,lines,tx,ty,o)=>{o=o||{};const fs=o.fs||17,lh=fs+5,h=lines.length*lh+14;
  const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-10},${y+h-2} L${tx},${ty} L${x+10},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;

@@ -2035,6 +2035,16 @@ const bird=(s)=>`<g transform="scale(${s||1})"><ellipse cx="0" cy="-30" rx="28" 
 const RV=`<rect width="400" height="250" fill="url(#msSky)"/>${P(80,170,1.2,G.mountain('#81c784'))}<rect y="160" width="400" height="90" fill="url(#msWater)"/><path d="M0,200 q60,-10 120,0 t120,0 t160,0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`;
 const NO=`<rect width="400" height="250" fill="#b0bec5"/>${[...Array(16)].map((_,k)=>`<circle cx="${(k*61)%400}" cy="${(k*29)%200}" r="4" fill="#fff"/>`).join('')}<rect y="200" width="400" height="50" fill="#fff"/>`;
 const flyB=(x,y,s)=>`<g class="ms-fly">${P(x,y,s||1,bird())}</g>`;
+const PIC={'皮':G.emo(["#fff3e0", "#ffe0b2"],[["🦢", 200, 110, 110, "ms-bob", "黑皮"]],"黑皮（黑面琵鷺）"),
+ '飛':G.emo(["#e3f2fd", "#bbdefb"],[["🕊️", 200, 100, 100, "ms-fly"], ["☁️", 80, 60, 50, "ms-bob"], ["✈️", 320, 60, 46, "ms-goR"]],"飛翔"),
+ '洋':G.emo(["#b3e5fc", "#0288d1"],[["🌊", 200, 130, 120, "ms-bob"], ["🐦", 100, 50, 36, "ms-fly"], ["🐳", 300, 160, 50, "ms-bob"]],"海洋"),
+ '寒':G.emo(["#e1f5fe", "#b3e5fc"],[["🥶", 200, 110, 100, "ms-shake"], ["❄️", 90, 50, 36, "ms-fall"], ["❄️", 310, 50, 36, "ms-fall", 0, 0.6]],"寒冷"),
+ '嘴':G.emo(["#ede7f6", "#d1c4e9"],[["🦆", 160, 115, 100, "ms-bob"], ["👄", 290, 100, 56, "ms-pulse", "嘴巴"]],"大嘴巴"),
+ '飽':G.emo(["#fffde7", "#fff59d"],[["😋", 180, 105, 100, "ms-pulse"], ["🐟", 300, 120, 50, "ms-hop", "小魚"]],"吃得好飽"),
+ '急':G.emo(["#e0f7fa", "#b2ebf2"],[["😰", 190, 110, 100, "ms-shake"], ["💦", 300, 60, 40, "ms-tw"], ["⏰", 90, 60, 40, "ms-shake"]],"著急"),
+ '翅':G.emo(["#e3f2fd", "#bbdefb"],[["🦅", 200, 110, 110, "ms-flap"]],"翅膀"),
+ '膀':G.emo(["#e3f2fd", "#bbdefb"],[["💪", 160, 110, 90, "ms-pulse", "肩膀"], ["🦅", 290, 110, 70, "ms-flap", "翅膀"]],"肩膀、翅膀"),
+ '念':G.emo(["#e8f5e9", "#c8e6c9"],[["🏡", 270, 110, 90, "ms-bob", "故鄉"], ["💭", 130, 80, 70, "ms-pulse"], ["💗", 130, 80, 30, "ms-tw"]],"思念")};
 return {id:'2-11',
 chapters:[
 {name:'第一章　課文〈遠方來的黑皮〉',short:'課文',intro:'有一位遠方來的客人，穿著白色大衣、戴著黑色面具，每年冬天都來臺灣。牠是誰呢？就是黑面琵鷺「黑皮」！',pages:[
@@ -2054,16 +2064,16 @@ chapters:[
  B.quiz({q:'黑皮什麼時候會飛回故鄉？',opts:['天氣變得更暖時','下雨時','吃飽時'],a:0,ex:'等這裡的天氣變得更暖時。'}),
 ]},
 {name:'第二章　生字教室',short:'生字',intro:'一起認識這一課的生字！',pages:[
- B.char({c:'皮',z:'ㄆㄧˊ',bu:'皮',n:5,how:'黑皮的皮。',w:['黑皮','皮膚'],s:'黑皮穿著白色的大衣。',pic:RV+flyB(200,120,1.3)}),
- B.char({c:'飛',z:'ㄈㄟ',bu:'飛',n:9,how:'飛起來的飛。',w:['飛翔','飛機'],s:'飛起來就像美麗的舞者。',pic:RV+flyB(200,120,1.3)}),
- B.char({c:'洋',z:'ㄧㄤˊ',bu:'水',n:9,how:'海洋的洋。',w:['海洋'],s:'他們越過海洋。',pic:RV}),
- B.char({c:'寒',z:'ㄏㄢˊ',bu:'宀',n:12,how:'寒冷的寒。',w:['寒冷'],s:'從寒冷的北方飛來。',pic:NO}),
- B.char({c:'嘴',z:'ㄗㄨㄟˇ',bu:'口',n:16,how:'大嘴的嘴。',w:['嘴巴'],s:'把大嘴伸進水中。',pic:RV+P(200,210,1.4,bird())}),
- B.char({c:'飽',z:'ㄅㄠˇ',bu:'食',n:14,how:'吃飽的飽。',w:['吃飽'],s:'大家都吃得好飽！',pic:RV+P(200,210,1.4,bird())}),
- B.char({c:'急',z:'ㄐㄧˊ',bu:'心',n:9,how:'著急的急。',w:['著急'],s:'他著急的說要洗衣服。',pic:RV+P(200,210,1.4,bird())}),
- B.char({c:'翅',z:'ㄔˋ',bu:'羽',n:10,how:'翅膀的翅。',w:['翅膀'],s:'用力的拍動翅膀。',pic:RV+flyB(200,120,1.3)}),
- B.char({c:'膀',z:'ㄅㄤˇ',bu:'肉',n:14,how:'翅膀的膀。',w:['翅膀','肩膀'],s:'翅膀拍呀拍。',tip:'膀的左邊是肉部，中間是一點、一挑；月部的中間是兩橫。',pic:RV+flyB(200,120,1.3)}),
- B.char({c:'念',z:'ㄋㄧㄢˋ',bu:'心',n:8,how:'思念的念。',w:['思念'],s:'回到思念的故鄉。',pic:NO}),
+ B.char({c:'皮',z:'ㄆㄧˊ',bu:'皮',n:5,how:'黑皮的皮。',w:['黑皮','皮膚'],s:'黑皮穿著白色的大衣。',pic:PIC['皮']}),
+ B.char({c:'飛',z:'ㄈㄟ',bu:'飛',n:9,how:'飛起來的飛。',w:['飛翔','飛機'],s:'飛起來就像美麗的舞者。',pic:PIC['飛']}),
+ B.char({c:'洋',z:'ㄧㄤˊ',bu:'水',n:9,how:'海洋的洋。',w:['海洋'],s:'他們越過海洋。',pic:PIC['洋']}),
+ B.char({c:'寒',z:'ㄏㄢˊ',bu:'宀',n:12,how:'寒冷的寒。',w:['寒冷'],s:'從寒冷的北方飛來。',pic:PIC['寒']}),
+ B.char({c:'嘴',z:'ㄗㄨㄟˇ',bu:'口',n:16,how:'大嘴的嘴。',w:['嘴巴'],s:'把大嘴伸進水中。',pic:PIC['嘴']}),
+ B.char({c:'飽',z:'ㄅㄠˇ',bu:'食',n:14,how:'吃飽的飽。',w:['吃飽'],s:'大家都吃得好飽！',pic:PIC['飽']}),
+ B.char({c:'急',z:'ㄐㄧˊ',bu:'心',n:9,how:'著急的急。',w:['著急'],s:'他著急的說要洗衣服。',pic:PIC['急']}),
+ B.char({c:'翅',z:'ㄔˋ',bu:'羽',n:10,how:'翅膀的翅。',w:['翅膀'],s:'用力的拍動翅膀。',pic:PIC['翅']}),
+ B.char({c:'膀',z:'ㄅㄤˇ',bu:'肉',n:14,how:'翅膀的膀。',w:['翅膀','肩膀'],s:'翅膀拍呀拍。',tip:'膀的左邊是肉部，中間是一點、一挑；月部的中間是兩橫。',pic:PIC['膀']}),
+ B.char({c:'念',z:'ㄋㄧㄢˋ',bu:'心',n:8,how:'思念的念。',w:['思念'],s:'回到思念的故鄉。',pic:PIC['念']}),
  B.quiz({q:'小挑戰：哪一個是「月部」的字？',big:'服　膀　腳',opts:['服','膀','腳'],a:0,ex:'服的月，中間是兩橫；膀、腳是肉部。'}),
 ]},
 {name:'第三章　修辭教室：譬喻和相反詞',short:'修辭',intro:'作者把黑皮寫得好美！這是「譬喻」的魔法。還有一組一組意思相反的詞。',pages:[
@@ -2221,8 +2231,13 @@ function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));sho
 const G={};
 G.P=(x,y,s,content,o)=>{o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?G.label(x+(o.lx||0),y+(o.ly==null?16:o.ly),o.lab):''}</g>`};
 G.st=(k,inner,tag)=>`<g class="st" data-k="${k}">${inner}</g>`;
+const EMO_SV={'🪵':'<g transform="scale(.012)"><rect x="-40" y="-16" width="80" height="32" rx="14" fill="#8d6e63" stroke="#4e342e" stroke-width="4"/><ellipse cx="38" cy="0" rx="10" ry="16" fill="#d7ccc8" stroke="#4e342e" stroke-width="3"/><circle cx="38" cy="0" r="5" fill="none" stroke="#8d6e63" stroke-width="2"/></g>',
+ '🪨':'<g transform="scale(.012)"><path d="M-40,20 L-34,-8 L-12,-26 L18,-22 L38,-2 L42,20Z" fill="#9e9e9e" stroke="#616161" stroke-width="4"/><path d="M-12,-10 l14,6" stroke="#757575" stroke-width="3"/></g>',
+ '🛖':'<g transform="scale(.012)"><rect x="-32" y="-4" width="64" height="30" fill="#bcaaa4" stroke="#5d4037" stroke-width="3"/><path d="M-44,0 L0,-34 L44,0Z" fill="#a1887f" stroke="#5d4037" stroke-width="3"/><rect x="-9" y="6" width="18" height="20" fill="#5d4037"/></g>',
+ '🪶':'<g transform="scale(.012) rotate(-30)"><path d="M0,-40 Q22,-10 4,30 L-4,30 Q-22,-10 0,-40Z" fill="#90caf9" stroke="#1565c0" stroke-width="3"/><path d="M0,-34 L0,40" stroke="#1565c0" stroke-width="3"/></g>',
+ '🪭':'<g transform="scale(.012)"><path d="M0,28 L-40,-14 A56,56 0 0 1 40,-14Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/><path d="M0,28 L-26.0,-17.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L-13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L0.0,-24.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L26.0,-17.0" stroke="#ad1457" stroke-width="2"/><circle cx="0" cy="28" r="4" fill="#6d4c41"/></g>'};
 G.emo=(bg,items,word,sub)=>{const B2=Array.isArray(bg)?`<defs><linearGradient id="eg${bg[0].slice(1)}${bg[1].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#eg${bg[0].slice(1)}${bg[1].slice(1)})"/>`:bg;
- return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}"><text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text></g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
+ return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}">${EMO_SV[e]?EMO_SV[e].replace('scale(.012)','scale('+((sz||60)/80).toFixed(3)+')'):`<text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text>`}</g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
 G.label=(x,y,t,o)=>{o=o||{};const w=[...t].length*15+16;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${o.bg||'#fff'}" stroke="${o.c||'#6b4423'}" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${o.tc||'#3b2010'}">${esc(t)}</text></g>`};
 G.bubble=(x,y,w,lines,tx,ty,o)=>{o=o||{};const fs=o.fs||17,lh=fs+5,h=lines.length*lh+14;
  const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-10},${y+h-2} L${tx},${ty} L${x+10},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;

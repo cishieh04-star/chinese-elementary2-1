@@ -2038,6 +2038,17 @@ const sun=`<rect width="400" height="250" fill="#81d4fa"/>${G.sun(330,50,30)}<re
 const snow=`<rect width="400" height="250" fill="#cfd8dc"/>${[...Array(20)].map((_,k)=>`<circle cx="${(k*53)%400}" cy="${(k*37)%190}" r="4" fill="#fff"/>`).join('')}<rect y="190" width="400" height="60" fill="#fff"/>`;
 const letter=(lines)=>`<rect width="400" height="250" fill="#fff8e1"/><rect x="60" y="20" width="280" height="210" fill="#fff" stroke="#bcaaa4" stroke-width="3"/>${lines.map((t,k)=>`<text x="80" y="${55+k*36}" font-size="18" font-weight="800" fill="${['#c62828','#1565c0','#333','#2e7d32','#6a1b9a'][k%5]}">${t}</text>`).join('')}`;
 const table=`<rect width="400" height="250" fill="url(#msWall)"/><rect y="196" width="400" height="54" fill="url(#msFloor)"/><ellipse cx="200" cy="170" rx="130" ry="26" fill="#a1887f"/><rect x="190" y="170" width="20" height="40" fill="#795548"/>${P(200,165,1.3,G.bowl('#ff8a65'))}`;
+const PIC={'雪':G.emo(["#e3f2fd", "#ffffff"],[["☃️", 200, 115, 110, "ms-bob", "雪人"], ["❄️", 80, 50, 40, "ms-fall"], ["❄️", 320, 50, 40, "ms-fall", 0, 0.8]],"下雪"),
+ '夜':G.emo(["#283593", "#1a237e"],[["🌃", 200, 120, 120, "ms-bob"], ["🌙", 320, 50, 46, "ms-pulse"], ["⭐", 80, 50, 30, "ms-tw"]],"夜空"),
+ '冷':G.emo(["#e1f5fe", "#b3e5fc"],[["🥶", 190, 110, 100, "ms-shake"], ["🌬️", 310, 90, 60, "ms-tw"]],"寒冷的冷風"),
+ '冬':G.emo(["#e3f2fd", "#eceff1"],[["⛄", 150, 115, 90, "ms-bob"], ["🧣", 275, 120, 70, "ms-sway", "圍巾"], ["❄️", 200, 40, 36, "ms-fall"]],"冬天"),
+ '相':G.emo(["#ede7f6", "#d1c4e9"],[["☀️", 110, 100, 80, "ms-pulse", "雪梨：夏天"], ["↔️", 200, 100, 44, "ms-pulse"], ["❄️", 290, 100, 80, "ms-tw", "臺灣：冬天"]],"季節相反"),
+ '煙':G.emo(["#311b92", "#1a237e"],[["🎆", 200, 100, 120, "ms-pulse"], ["🎇", 90, 70, 50, "ms-tw"], ["✨", 320, 70, 40, "ms-tw", 0, 0.5]],"煙火"),
+ '待':G.emo(["#e0f7fa", "#b2ebf2"],[["🧍", 140, 120, 80, "ms-bob"], ["⏳", 270, 110, 80, "ms-pulse", "沙漏"]],"靜靜的等待"),
+ '雖':G.emo(["#fff3e0", "#ffe0b2"],[["🎆", 120, 105, 80, "ms-pulse", "煙火"], ["❤️", 200, 105, 40, "ms-pulse"], ["🧧", 285, 110, 80, "ms-bob", "春節"]],"雖然……但是……"),
+ '春':G.emo(["#fce4ec", "#f8bbd0"],[["🧧", 140, 110, 80, "ms-bob", "紅包"], ["🏮", 270, 100, 80, "ms-sway", "燈籠"], ["🌸", 200, 45, 40, "ms-fall"]],"春節"),
+ '貨':G.emo(["#e8f5e9", "#c8e6c9"],[["🛒", 160, 120, 90, "ms-goR"], ["🍊", 270, 140, 46, "ms-hop"], ["🍬", 310, 110, 40, "ms-hop", 0, 0.4]],"買年貨"),
+ '飯':G.emo(["#fce4ec", "#f8bbd0"],[["🍲", 200, 105, 100, "ms-pulse"], ["🥢", 300, 110, 50, "ms-shake"], ["🍚", 100, 120, 60, "ms-bob"]],"年夜飯")};
 return {id:'2-10',
 chapters:[
 {name:'第一章　課文〈新年快樂〉',short:'課文',intro:'這一課是一封信喔！住在澳洲雪梨的真真，寫信給好朋友靜如，告訴她一件奇怪的事：跨年夜，居然不冷！',pages:[
@@ -2057,17 +2068,17 @@ chapters:[
  B.quiz({q:'真真最喜歡的是什麼？',opts:['臺灣的春節','雪梨的煙火','冷冷的冬天'],a:0,ex:'我最喜歡的還是臺灣的春節。'}),
 ]},
 {name:'第二章　生字教室',short:'生字',intro:'我們來認識這一課最重要的生字！',pages:[
- B.char({c:'雪',z:'ㄒㄩㄝˇ',bu:'雨',n:11,how:'雪梨的雪。',w:['雪梨','下雪'],s:'雪地上有一個雪人。',pic:snow}),
- B.char({c:'夜',z:'ㄧㄝˋ',bu:'夕',n:8,how:'跨年夜的夜。',w:['夜空','跨年夜'],s:'煙火點亮了夜空。',pic:NY}),
- B.char({c:'冷',z:'ㄌㄥˇ',bu:'冫',n:7,how:'冷風的冷。',w:['冷風','寒冷'],s:'不用吹著冷風跨年。',tip:'冷的左邊是兩點水，和冰冷有關。',pic:snow}),
- B.char({c:'冬',z:'ㄉㄨㄥ',bu:'冫',n:5,how:'冬天的冬。',w:['冬天'],s:'跨年夜卻不是冬天。',pic:snow}),
- B.char({c:'相',z:'ㄒㄧㄤ',bu:'目',n:9,how:'相反的相。',w:['相反','相同'],s:'雪梨跟臺灣的季節相反。',tip:'相片的相，要唸ㄒㄧㄤˋ。',pic:`<rect width="400" height="250" fill="#e8f5e9"/>`+P(200,210,1.6,G.tree())}),
- B.char({c:'煙',z:'ㄧㄢ',bu:'火',n:13,how:'煙火的煙。',w:['煙火'],s:'七彩的煙火朵朵綻放。',pic:NY}),
- B.char({c:'待',z:'ㄉㄞˋ',bu:'彳',n:9,how:'等待的待。',w:['等待','期待'],s:'我們靜靜的等待。',pic:NY}),
- B.char({c:'雖',z:'ㄙㄨㄟ',bu:'隹',n:17,how:'雖然的雖。',w:['雖然'],s:'煙火雖然美麗，但是我最喜歡春節。',pic:NY}),
- B.char({c:'春',z:'ㄔㄨㄣ',bu:'日',n:9,how:'春節的春。',w:['春節','春天'],s:'我最喜歡臺灣的春節。',pic:table}),
- B.char({c:'貨',z:'ㄏㄨㄛˋ',bu:'貝',n:11,how:'年貨的貨。',w:['年貨'],s:'和大家一起買年貨。',pic:G.street()}),
- B.char({c:'飯',z:'ㄈㄢˋ',bu:'食',n:12,how:'年夜飯的飯。',w:['年夜飯','吃飯'],s:'全家人一起吃年夜飯。',pic:table}),
+ B.char({c:'雪',z:'ㄒㄩㄝˇ',bu:'雨',n:11,how:'雪梨的雪。',w:['雪梨','下雪'],s:'雪地上有一個雪人。',pic:PIC['雪']}),
+ B.char({c:'夜',z:'ㄧㄝˋ',bu:'夕',n:8,how:'跨年夜的夜。',w:['夜空','跨年夜'],s:'煙火點亮了夜空。',pic:PIC['夜']}),
+ B.char({c:'冷',z:'ㄌㄥˇ',bu:'冫',n:7,how:'冷風的冷。',w:['冷風','寒冷'],s:'不用吹著冷風跨年。',tip:'冷的左邊是兩點水，和冰冷有關。',pic:PIC['冷']}),
+ B.char({c:'冬',z:'ㄉㄨㄥ',bu:'冫',n:5,how:'冬天的冬。',w:['冬天'],s:'跨年夜卻不是冬天。',pic:PIC['冬']}),
+ B.char({c:'相',z:'ㄒㄧㄤ',bu:'目',n:9,how:'相反的相。',w:['相反','相同'],s:'雪梨跟臺灣的季節相反。',tip:'相片的相，要唸ㄒㄧㄤˋ。',pic:PIC['相']}),
+ B.char({c:'煙',z:'ㄧㄢ',bu:'火',n:13,how:'煙火的煙。',w:['煙火'],s:'七彩的煙火朵朵綻放。',pic:PIC['煙']}),
+ B.char({c:'待',z:'ㄉㄞˋ',bu:'彳',n:9,how:'等待的待。',w:['等待','期待'],s:'我們靜靜的等待。',pic:PIC['待']}),
+ B.char({c:'雖',z:'ㄙㄨㄟ',bu:'隹',n:17,how:'雖然的雖。',w:['雖然'],s:'煙火雖然美麗，但是我最喜歡春節。',pic:PIC['雖']}),
+ B.char({c:'春',z:'ㄔㄨㄣ',bu:'日',n:9,how:'春節的春。',w:['春節','春天'],s:'我最喜歡臺灣的春節。',pic:PIC['春']}),
+ B.char({c:'貨',z:'ㄏㄨㄛˋ',bu:'貝',n:11,how:'年貨的貨。',w:['年貨'],s:'和大家一起買年貨。',pic:PIC['貨']}),
+ B.char({c:'飯',z:'ㄈㄢˋ',bu:'食',n:12,how:'年夜飯的飯。',w:['年夜飯','吃飯'],s:'全家人一起吃年夜飯。',pic:PIC['飯']}),
  B.quiz({q:'小挑戰：「樹木有一個眼睛」，猜一個字。',big:'木＋目＝？',opts:['相','梨','您'],a:0,ex:'木加上目，就是相。'}),
 ]},
 {name:'第三章　修辭教室：刪節號和「雖然……但是……」',short:'修辭',intro:'這一課有一個新的標點符號，長得像一串小珍珠，叫做「刪節號」。',pages:[
@@ -2225,8 +2236,13 @@ function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));sho
 const G={};
 G.P=(x,y,s,content,o)=>{o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?G.label(x+(o.lx||0),y+(o.ly==null?16:o.ly),o.lab):''}</g>`};
 G.st=(k,inner,tag)=>`<g class="st" data-k="${k}">${inner}</g>`;
+const EMO_SV={'🪵':'<g transform="scale(.012)"><rect x="-40" y="-16" width="80" height="32" rx="14" fill="#8d6e63" stroke="#4e342e" stroke-width="4"/><ellipse cx="38" cy="0" rx="10" ry="16" fill="#d7ccc8" stroke="#4e342e" stroke-width="3"/><circle cx="38" cy="0" r="5" fill="none" stroke="#8d6e63" stroke-width="2"/></g>',
+ '🪨':'<g transform="scale(.012)"><path d="M-40,20 L-34,-8 L-12,-26 L18,-22 L38,-2 L42,20Z" fill="#9e9e9e" stroke="#616161" stroke-width="4"/><path d="M-12,-10 l14,6" stroke="#757575" stroke-width="3"/></g>',
+ '🛖':'<g transform="scale(.012)"><rect x="-32" y="-4" width="64" height="30" fill="#bcaaa4" stroke="#5d4037" stroke-width="3"/><path d="M-44,0 L0,-34 L44,0Z" fill="#a1887f" stroke="#5d4037" stroke-width="3"/><rect x="-9" y="6" width="18" height="20" fill="#5d4037"/></g>',
+ '🪶':'<g transform="scale(.012) rotate(-30)"><path d="M0,-40 Q22,-10 4,30 L-4,30 Q-22,-10 0,-40Z" fill="#90caf9" stroke="#1565c0" stroke-width="3"/><path d="M0,-34 L0,40" stroke="#1565c0" stroke-width="3"/></g>',
+ '🪭':'<g transform="scale(.012)"><path d="M0,28 L-40,-14 A56,56 0 0 1 40,-14Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/><path d="M0,28 L-26.0,-17.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L-13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L0.0,-24.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L26.0,-17.0" stroke="#ad1457" stroke-width="2"/><circle cx="0" cy="28" r="4" fill="#6d4c41"/></g>'};
 G.emo=(bg,items,word,sub)=>{const B2=Array.isArray(bg)?`<defs><linearGradient id="eg${bg[0].slice(1)}${bg[1].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#eg${bg[0].slice(1)}${bg[1].slice(1)})"/>`:bg;
- return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}"><text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text></g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
+ return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}">${EMO_SV[e]?EMO_SV[e].replace('scale(.012)','scale('+((sz||60)/80).toFixed(3)+')'):`<text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text>`}</g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
 G.label=(x,y,t,o)=>{o=o||{};const w=[...t].length*15+16;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${o.bg||'#fff'}" stroke="${o.c||'#6b4423'}" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${o.tc||'#3b2010'}">${esc(t)}</text></g>`};
 G.bubble=(x,y,w,lines,tx,ty,o)=>{o=o||{};const fs=o.fs||17,lh=fs+5,h=lines.length*lh+14;
  const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-10},${y+h-2} L${tx},${ty} L${x+10},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;
